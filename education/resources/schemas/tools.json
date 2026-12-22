@@ -1,0 +1,2844 @@
+{
+  "version": "0.1",
+  "count": 37,
+  "business_count": 32,
+  "harness_count": 5,
+  "result_envelope": {
+    "$ref": "entities.schema.json#/$defs/ToolEnvelope"
+  },
+  "tools": [
+    {
+      "module": "knowledge",
+      "name": "search_knowledge",
+      "description": "检索知识索引",
+      "mutating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "chapter": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "knowledge_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "name": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "knowledge_id",
+                "name",
+                "summary"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "当前认证范围内，参数合法。",
+      "completion_criteria": "查询/计算完成，返回真实结果；无结果返回空列表。",
+      "events": [],
+      "notes": ""
+    },
+    {
+      "module": "knowledge",
+      "name": "get_knowledge_detail",
+      "description": "批量读取知识点详情",
+      "mutating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "knowledge_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "knowledge_ids"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "entities.schema.json#/$defs/KnowledgePoint"
+            }
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "当前认证范围内，参数合法。",
+      "completion_criteria": "查询/计算完成，返回真实结果；无结果返回空列表。",
+      "events": [],
+      "notes": ""
+    },
+    {
+      "module": "knowledge",
+      "name": "get_knowledge_dependencies",
+      "description": "读取前置、后续、相关知识关系",
+      "mutating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "knowledge_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "prerequisite",
+              "successor",
+              "related",
+              "all"
+            ]
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "required": [
+          "knowledge_ids"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "knowledge_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "knowledge_id",
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "to_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "prerequisite",
+                    "related"
+                  ]
+                }
+              },
+              "required": [
+                "from_id",
+                "to_id",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "nodes",
+          "edges"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "当前认证范围内，参数合法。",
+      "completion_criteria": "查询/计算完成，返回真实结果；无结果返回空列表。",
+      "events": [],
+      "notes": ""
+    },
+    {
+      "module": "exercise",
+      "name": "search_exercises",
+      "description": "混合检索合格题，返回索引",
+      "mutating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "knowledge_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "difficulty": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "easy",
+                "medium",
+                "hard"
+              ]
+            }
+          },
+          "question_types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "human",
+                "ai"
+              ]
+            }
+          },
+          "exclude_recent_attempts": {
+            "type": "boolean"
+          },
+          "recent_days": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "exclude_attempted": {
+            "type": "boolean"
+          },
+          "retrieval_mode": {
+            "type": "string",
+            "enum": [
+              "keyword",
+              "semantic",
+              "hybrid"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "entities.schema.json#/$defs/ExerciseIndex"
+            }
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "当前认证范围内，参数合法。",
+      "completion_criteria": "查询/计算完成，返回真实结果；无结果返回空列表。",
+      "events": [],
+      "notes": "默认hybrid；exclude_attempted 表示全部历史，近期默认可配置30天；仅 approved+ready 且授权范围。"
+    },
+    {
+      "module": "exercise",
+      "name": "get_exercise",
+      "description": "批量读取题目及授权详情",
+      "mutating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "exercise_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "include_answer": {
+            "type": "boolean"
+          },
+          "include_solution": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "exercise_ids"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "answer": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "solution": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "knowledge_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                },
+                "difficulty": {
+                  "type": "string",
+                  "enum": [
+                    "easy",
+                    "medium",
+                    "hard"
+                  ]
+                },
+                "question_type": {
+                  "type": "string",
+                  "enum": [
+                    "calculation",
+                    "judgment",
+                    "choice",
+                    "proof",
+                    "other"
+                  ]
+                },
+                "tested_skills": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "target_error_patterns": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "exercise_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_type": {
+                  "type": "string",
+                  "enum": [
+                    "human",
+                    "ai"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "verification_status": {
+                  "type": "string",
+                  "enum": [
+                    "draft",
+                    "validated",
+                    "approved",
+                    "rejected",
+                    "quarantined"
+                  ]
+                },
+                "index_status": {
+                  "type": "string",
+                  "enum": [
+                    "not_ready",
+                    "pending",
+                    "ready",
+                    "failed"
+                  ]
+                },
+                "owner_student_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "review_level": {
+                  "type": "string",
+                  "enum": [
+                    "unreviewed",
+                    "online",
+                    "auto_full",
+                    "human"
+                  ]
+                },
+                "validation": {
+                  "type": "object"
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "exercise_id",
+                "question",
+                "knowledge_ids",
+                "difficulty",
+                "question_type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "当前认证范围内，参数合法。",
+      "completion_criteria": "查询/计算完成，返回真实结果；无结果返回空列表。",
+      "events": [],
+      "notes": "默认不返回答案/解析；服务基于用途和权限控制；模型不得在只出题时泄露答案。"
+    },
+    {
+      "module": "exercise",
+      "name": "verify_math",
+      "description": "受限数学等价/求解验证",
+      "mutating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "equivalence",
+              "evaluate",
+              "solve",
+              "domain",
+              "check_claim"
+            ]
+          },
+          "expression": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference": {
+            "type": "string"
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "operation",
+          "expression"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "correct",
+              "incorrect",
+              "unknown"
+            ]
+          },
+          "normalized": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "verdict",
+          "normalized",
+          "explanation",
+          "method"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "当前认证范围内，参数合法。",
+      "completion_criteria": "查询/计算完成，返回真实结果；无结果返回空列表。",
+      "events": [],
+      "notes": "仅安全解析白名单表达式，不对模型文本使用eval/exec；超时/不支持返回unknown。"
+    },
+    {
+      "module": "exercise",
+      "name": "save_exercise",
+      "description": "保存单个AI候选，在线门禁后提交后台任务",
+      "mutating": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "candidate": {
+            "$ref": "entities.schema.json#/$defs/ExerciseCandidate"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "candidate",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "exercise_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "verification_status": {
+            "type": "string",
+            "enum": [
+              "validated",
+              "rejected"
+            ]
+          },
+          "validation": {
+            "type": "object"
+          },
+          "background_task_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "exercise_id",
+          "verification_status",
+          "validation",
+          "background_task_id"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "候选字段齐全，知识ID合法，答案/基本过程/标签通过在线门禁。",
+      "completion_criteria": "有效候选及深审任务同事务保存；拒绝时不交付。",
+      "events": [
+        "exercise_validated"
+      ],
+      "notes": "可并发多个调用；重复候选可返回已有授权合格题，状态需真实。"
+    },
+    {
+      "module": "exercise",
+      "name": "assign_exercises",
+      "description": "分配选定题目给当前学生",
+      "mutating": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "exercise_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "generic",
+              "personalized",
+              "plan_based"
+            ]
+          },
+          "learning_task_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "exercise_ids",
+          "title",
+          "purpose",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "assignment": {
+            "$ref": "entities.schema.json#/$defs/Assignment"
+          }
+        },
+        "required": [
+          "assignment"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "题目可交付；个性化需相关最新诊断/掌握数据；计划内需计划+任务+相关学生状态。",
+      "completion_criteria": "唯一有效分配、题目数量与资格符合要求，关联任务归属正确。",
+      "events": [
+        "exercise_assigned"
+      ],
+      "notes": ""
+    },
+    {
+      "module": "exercise",
+      "name": "get_assigned_exercises",
+      "description": "查询分配及完成情况",
+      "mutating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "assignment_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "learning_task_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "assignments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "assignment_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "student_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "learning_task_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "exercise_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "in_progress",
+                    "completed",
+                    "cancelled"
+                  ]
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "title": {
+                  "type": "string"
+                },
+                "affected_exercise_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "reason": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "completed_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "total_count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "assignment_id",
+                "student_id",
+                "learning_task_id",
+                "exercise_ids",
+                "status",
+                "version",
+                "completed_count",
+                "total_count"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "assignments"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "当前认证范围内，参数合法。",
+      "completion_criteria": "查询/计算完成，返回真实结果；无结果返回空列表。",
+      "events": [],
+      "notes": ""
+    },
+    {
+      "module": "exercise",
+      "name": "update_exercise_assignment",
+      "description": "调整未作答项并保留历史",
+      "mutating": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "assignment_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "remove_exercise_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "add_exercise_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "ordered_exercise_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "generic",
+              "personalized",
+              "plan_based"
+            ]
+          },
+          "learning_task_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "assignment_id",
+          "reason",
+          "expected_version",
+          "purpose"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "assignment": {
+            "$ref": "entities.schema.json#/$defs/Assignment"
+          }
+        },
+        "required": [
+          "assignment"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "未完成未取消、版本匹配；不移除/重排已作答项的历史；新题满足分配前置。",
+      "completion_criteria": "原已作答项保留，调整与版本及原因持久化。",
+      "events": [
+        "assignment_updated"
+      ],
+      "notes": ""
+    },
+    {
+      "module": "exercise",
+      "name": "cancel_exercise_assignment",
+      "description": "取消分配，保留历史",
+      "mutating": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "assignment_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "assignment_id",
+          "reason",
+          "expected_version"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "assignment": {
+            "$ref": "entities.schema.json#/$defs/Assignment"
+          }
+        },
+        "required": [
+          "assignment"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "学生授权；未完成分配版本匹配。",
+      "completion_criteria": "分配取消且原题/作答保留。",
+      "events": [
+        "assignment_cancelled"
+      ],
+      "notes": ""
+    },
+    {
+      "module": "grading",
+      "name": "get_attempt",
+      "description": "读取指定作答及批改",
+      "mutating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "attempt_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "include_grading_history": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "attempt_id"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "attempt": {
+            "$ref": "entities.schema.json#/$defs/Attempt"
+          },
+          "gradings": {
+            "type": "array",
+            "items": {
+              "$ref": "entities.schema.json#/$defs/Grading"
+            }
+          }
+        },
+        "required": [
+          "attempt",
+          "gradings"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "当前认证范围内，参数合法。",
+      "completion_criteria": "查询/计算完成，返回真实结果；无结果返回空列表。",
+      "events": [],
+      "notes": ""
+    },
+    {
+      "module": "grading",
+      "name": "get_attempt_history",
+      "description": "按范围检索作答历史",
+      "mutating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "time_range": {
+            "$ref": "entities.schema.json#/$defs/DateRange"
+          },
+          "knowledge_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "exercise_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "correctness": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "correct",
+                "incorrect",
+                "unknown"
+              ]
+            }
+          },
+          "assignment_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "attempts": {
+            "type": "array",
+            "items": {
+              "$ref": "entities.schema.json#/$defs/Attempt"
+            }
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "attempts"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "当前认证范围内，参数合法。",
+      "completion_criteria": "查询/计算完成，返回真实结果；无结果返回空列表。",
+      "events": [],
+      "notes": ""
+    },
+    {
+      "module": "grading",
+      "name": "grade_attempt",
+      "description": "执行固定批改Workflow",
+      "mutating": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "attempt_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "attempt_id"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "attempt": {
+            "$ref": "entities.schema.json#/$defs/Attempt"
+          },
+          "grading": {
+            "$ref": "entities.schema.json#/$defs/Grading"
+          },
+          "mistake_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "attempt",
+          "grading",
+          "mistake_id"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "作答已由API持久化；所属学生授权。",
+      "completion_criteria": "当前有效批改与联动状态/事件成功提交；不确定标needs_review。",
+      "events": [
+        "answer_graded",
+        "mistake_recorded",
+        "learning_task_completed"
+      ],
+      "notes": ""
+    },
+    {
+      "module": "grading",
+      "name": "revise_grading",
+      "description": "重新核验争议批改",
+      "mutating": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "attempt_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_grading_version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "attempt_id",
+          "reason",
+          "expected_grading_version"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "attempt": {
+            "$ref": "entities.schema.json#/$defs/Attempt"
+          },
+          "grading": {
+            "$ref": "entities.schema.json#/$defs/Grading"
+          },
+          "mistake_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "attempt",
+          "grading",
+          "mistake_id"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "存在批改且授权重新核验；版本匹配。",
+      "completion_criteria": "新版本有效，旧版本与原作答保留，错题/诊断失效状态一致。",
+      "events": [
+        "grading_revised",
+        "mistake_corrected"
+      ],
+      "notes": ""
+    },
+    {
+      "module": "mistakes",
+      "name": "search_mistakes",
+      "description": "混合检索历史错题索引",
+      "mutating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "time_range": {
+            "$ref": "entities.schema.json#/$defs/DateRange"
+          },
+          "knowledge_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error_patterns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "active",
+                "corrected",
+                "quarantined"
+              ]
+            }
+          },
+          "retrieval_mode": {
+            "type": "string",
+            "enum": [
+              "keyword",
+              "semantic",
+              "hybrid"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "mistake_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "attempt_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "knowledge_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "error_pattern": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "mistake_id",
+                "attempt_id",
+                "knowledge_ids",
+                "error_pattern",
+                "summary",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "当前认证范围内，参数合法。",
+      "completion_criteria": "查询/计算完成，返回真实结果；无结果返回空列表。",
+      "events": [],
+      "notes": ""
+    },
+    {
+      "module": "mistakes",
+      "name": "get_mistake_details",
+      "description": "批量读取错题、原题与作答",
+      "mutating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mistake_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "mistake_ids"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "mistake": {
+                  "$ref": "entities.schema.json#/$defs/Mistake"
+                },
+                "exercise": {
+                  "$ref": "entities.schema.json#/$defs/Exercise"
+                },
+                "attempt": {
+                  "$ref": "entities.schema.json#/$defs/Attempt"
+                },
+                "grading": {
+                  "$ref": "entities.schema.json#/$defs/Grading"
+                }
+              },
+              "required": [
+                "mistake",
+                "exercise",
+                "attempt",
+                "grading"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "当前认证范围内，参数合法。",
+      "completion_criteria": "查询/计算完成，返回真实结果；无结果返回空列表。",
+      "events": [],
+      "notes": ""
+    },
+    {
+      "module": "mistakes",
+      "name": "get_mistake_statistics",
+      "description": "全量有效错题聚合统计",
+      "mutating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "time_range": {
+            "$ref": "entities.schema.json#/$defs/DateRange"
+          },
+          "knowledge_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "by_knowledge": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "knowledge_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "knowledge_id",
+                "count"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "by_error_pattern": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "error_pattern": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "error_pattern",
+                "count"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "total",
+          "by_knowledge",
+          "by_error_pattern"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "当前认证范围内，参数合法。",
+      "completion_criteria": "查询/计算完成，返回真实结果；无结果返回空列表。",
+      "events": [],
+      "notes": "统计不依赖检索Top-K；按作答时间、有效错误记录。"
+    },
+    {
+      "module": "mistakes",
+      "name": "update_mistake_annotation",
+      "description": "补充独立批注",
+      "mutating": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mistake_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "annotation": {
+            "type": "string"
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "mistake_id",
+          "annotation",
+          "expected_version"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "mistake": {
+            "$ref": "entities.schema.json#/$defs/Mistake"
+          }
+        },
+        "required": [
+          "mistake"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "授权且版本匹配。",
+      "completion_criteria": "批注更新，原始错因、作答和批改不变。",
+      "events": [
+        "mistake_annotation_updated"
+      ],
+      "notes": ""
+    },
+    {
+      "module": "diagnosis",
+      "name": "get_student_state",
+      "description": "按字段读取状态或历史诊断",
+      "mutating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "profile",
+                "mastery",
+                "diagnoses",
+                "preferences"
+              ]
+            }
+          },
+          "knowledge_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "time_range": {
+            "$ref": "entities.schema.json#/$defs/DateRange"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "entities.schema.json#/$defs/StudentStateProjection"
+          },
+          "diagnoses": {
+            "type": "array",
+            "items": {
+              "$ref": "entities.schema.json#/$defs/Diagnosis"
+            }
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "当前认证范围内，参数合法。",
+      "completion_criteria": "查询/计算完成，返回真实结果；无结果返回空列表。",
+      "events": [],
+      "notes": ""
+    },
+    {
+      "module": "diagnosis",
+      "name": "diagnose_student",
+      "description": "量化统计+只读Diagnostic Agent+持久化",
+      "mutating": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "knowledge_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "time_range": {
+            "$ref": "entities.schema.json#/$defs/DateRange"
+          },
+          "focus": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "diagnosis": {
+            "$ref": "entities.schema.json#/$defs/Diagnosis"
+          },
+          "state_updated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "diagnosis",
+          "state_updated"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "统计范围/数据快照明确，子agent只能读。",
+      "completion_criteria": "统计可复算，证据有效，诊断及对应范围状态同事务更新。",
+      "events": [
+        "diagnosis_completed",
+        "student_state_updated"
+      ],
+      "notes": ""
+    },
+    {
+      "module": "diagnosis",
+      "name": "update_learning_preferences",
+      "description": "仅显式授权更新目标/偏好",
+      "mutating": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "goal": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "daily_available_minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "preferences": {
+            "type": "object"
+          },
+          "expected_state_version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "expected_state_version"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "entities.schema.json#/$defs/StudentState"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "学生明确提出更新；非临时单日约束；版本匹配。",
+      "completion_criteria": "仅授权字段发生变化。",
+      "events": [
+        "learning_preferences_updated"
+      ],
+      "notes": ""
+    },
+    {
+      "module": "planning",
+      "name": "get_learning_plan",
+      "description": "查询规划及可选历史版本",
+      "mutating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "plan_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "include_versions": {
+            "type": "boolean"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "plans": {
+            "type": "array",
+            "items": {
+              "$ref": "entities.schema.json#/$defs/LearningPlan"
+            }
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "plans"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "当前认证范围内，参数合法。",
+      "completion_criteria": "查询/计算完成，返回真实结果；无结果返回空列表。",
+      "events": [],
+      "notes": ""
+    },
+    {
+      "module": "planning",
+      "name": "save_learning_plan",
+      "description": "创建或调整长期规划",
+      "mutating": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "plan_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "goal": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "milestones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "milestone_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "knowledge_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "start_date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "end_date": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "required": [
+                "title",
+                "knowledge_ids",
+                "start_date",
+                "end_date"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reason": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "plan_id",
+          "goal",
+          "start_date",
+          "end_date",
+          "milestones",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "$ref": "entities.schema.json#/$defs/LearningPlan"
+          },
+          "affected_task_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "plan",
+          "affected_task_ids"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "有效学生状态、时间约束、知识依赖；调整时读取原规划及版本。",
+      "completion_criteria": "规划通过校验并保存；影响列表真实，完成历史不变。",
+      "events": [
+        "learning_plan_created",
+        "learning_plan_updated"
+      ],
+      "notes": ""
+    },
+    {
+      "module": "planning",
+      "name": "cancel_learning_plan",
+      "description": "取消长期规划",
+      "mutating": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "plan_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "plan_id",
+          "reason",
+          "expected_version"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "$ref": "entities.schema.json#/$defs/LearningPlan"
+          },
+          "affected_task_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "plan",
+          "affected_task_ids"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "明确授权与版本匹配。",
+      "completion_criteria": "规划取消，关联未完成任务不再有效，历史保留。",
+      "events": [
+        "learning_plan_cancelled"
+      ],
+      "notes": ""
+    },
+    {
+      "module": "planning",
+      "name": "get_learning_tasks",
+      "description": "查询学习任务",
+      "mutating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "plan_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "task_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "time_range": {
+            "$ref": "entities.schema.json#/$defs/DateRange"
+          },
+          "status": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "items": {
+              "$ref": "entities.schema.json#/$defs/LearningTask"
+            }
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "tasks"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "当前认证范围内，参数合法。",
+      "completion_criteria": "查询/计算完成，返回真实结果；无结果返回空列表。",
+      "events": [],
+      "notes": ""
+    },
+    {
+      "module": "planning",
+      "name": "save_learning_tasks",
+      "description": "批量创建/调整具体任务（原子）",
+      "mutating": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "task_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "plan_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "milestone_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "knowledge_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "reading",
+                    "exercise",
+                    "test",
+                    "video",
+                    "review",
+                    "tutoring",
+                    "summary"
+                  ]
+                },
+                "minutes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "required_count": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "expected_version": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "task_id",
+                "plan_id",
+                "knowledge_ids",
+                "date",
+                "type",
+                "minutes",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "daily_minutes_override": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "tasks",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "items": {
+              "$ref": "entities.schema.json#/$defs/LearningTask"
+            }
+          }
+        },
+        "required": [
+          "tasks"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "时间、依赖、学生状态、计划版本、有效任务冲突均校验；临时限制不改长期偏好。",
+      "completion_criteria": "合法任务原子保存且完成历史不变。",
+      "events": [
+        "learning_task_created",
+        "learning_task_updated"
+      ],
+      "notes": ""
+    },
+    {
+      "module": "planning",
+      "name": "cancel_learning_task",
+      "description": "取消未完成学习任务",
+      "mutating": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "task_id",
+          "reason",
+          "expected_version"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "$ref": "entities.schema.json#/$defs/LearningTask"
+          }
+        },
+        "required": [
+          "task"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "未完成任务，授权与版本匹配。",
+      "completion_criteria": "任务取消；关联未完成分配同步处理，历史保留。",
+      "events": [
+        "learning_task_cancelled"
+      ],
+      "notes": ""
+    },
+    {
+      "module": "planning",
+      "name": "generate_daily_tasks",
+      "description": "固定Workflow滚动生成短期任务",
+      "mutating": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "plan_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "start_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "window_days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "daily_minutes_override": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "focus": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "start_date",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "items": {
+              "$ref": "entities.schema.json#/$defs/LearningTask"
+            }
+          }
+        },
+        "required": [
+          "tasks"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "Workflow获取有效计划、状态/诊断、时间及进度；若无有效计划可根据明确目标生成独立任务。",
+      "completion_criteria": "日期窗口内任务满足时间/知识依赖/冲突校验并保存。",
+      "events": [
+        "learning_task_created",
+        "learning_task_updated"
+      ],
+      "notes": ""
+    },
+    {
+      "module": "progress",
+      "name": "get_learning_progress",
+      "description": "按截至日期统计计划/任务进度",
+      "mutating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "plan_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date"
+          },
+          "time_range": {
+            "$ref": "entities.schema.json#/$defs/DateRange"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "$ref": "entities.schema.json#/$defs/Progress"
+      },
+      "preconditions": "当前认证范围内，参数合法。",
+      "completion_criteria": "查询/计算完成，返回真实结果；无结果返回空列表。",
+      "events": [],
+      "notes": ""
+    },
+    {
+      "module": "progress",
+      "name": "get_progress_history",
+      "description": "按时间查看历史进度",
+      "mutating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "plan_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "time_range": {
+            "$ref": "entities.schema.json#/$defs/DateRange"
+          },
+          "granularity": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "entities.schema.json#/$defs/Progress"
+            }
+          }
+        },
+        "required": [
+          "history"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "当前认证范围内，参数合法。",
+      "completion_criteria": "查询/计算完成，返回真实结果；无结果返回空列表。",
+      "events": [],
+      "notes": "从历史状态事件或版本重建；无法重建标明缺失，不用当前状态冒充历史。"
+    },
+    {
+      "module": "progress",
+      "name": "confirm_task_completion",
+      "description": "学生确认不可自动观测任务完成",
+      "mutating": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confirmation": {
+            "type": "string"
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "task_id",
+          "confirmation",
+          "expected_version"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "$ref": "entities.schema.json#/$defs/LearningTask"
+          }
+        },
+        "required": [
+          "task"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "当前学生明确确认、任务允许手工完成，未取消。",
+      "completion_criteria": "任务完成及事件幂等提交，掌握度不变。",
+      "events": [
+        "learning_task_completed"
+      ],
+      "notes": ""
+    },
+    {
+      "module": "harness",
+      "name": "create_task_plan",
+      "description": "创建跨业务编排任务和DAG",
+      "mutating": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "goal": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "goal": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "dependencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "business": {
+                  "type": "string"
+                },
+                "completion_criteria": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "goal",
+                "dependencies",
+                "completion_criteria"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "goal",
+          "tasks"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "execution": {
+            "$ref": "entities.schema.json#/$defs/ExecutionTask"
+          }
+        },
+        "required": [
+          "execution"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "Session内合法，DAG无环，完成条件可检查。",
+      "completion_criteria": "编排任务已持久化，状态由Runtime维护。",
+      "events": [],
+      "notes": ""
+    },
+    {
+      "module": "harness",
+      "name": "update_task_plan",
+      "description": "调整/恢复/切换/取消编排任务",
+      "mutating": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "execution_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "patch",
+              "resume",
+              "switch",
+              "cancel"
+            ]
+          },
+          "upsert_tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "goal": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "dependencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "business": {
+                  "type": "string"
+                },
+                "completion_criteria": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "goal",
+                "dependencies",
+                "completion_criteria"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "remove_task_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "execution_id",
+          "expected_version",
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "execution": {
+            "$ref": "entities.schema.json#/$defs/ExecutionTask"
+          }
+        },
+        "required": [
+          "execution"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "当前会话授权；禁止模型提交success或删除已执行产物。",
+      "completion_criteria": "合法状态与依赖持久化；同一Session单前台。",
+      "events": [],
+      "notes": ""
+    },
+    {
+      "module": "harness",
+      "name": "get_task_plan",
+      "description": "读取当前或未完成编排任务",
+      "mutating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "execution_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "include_unfinished": {
+            "type": "boolean"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "executions": {
+            "type": "array",
+            "items": {
+              "$ref": "entities.schema.json#/$defs/ExecutionTask"
+            }
+          }
+        },
+        "required": [
+          "executions"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "当前认证范围内，参数合法。",
+      "completion_criteria": "查询/计算完成，返回真实结果；无结果返回空列表。",
+      "events": [],
+      "notes": ""
+    },
+    {
+      "module": "harness",
+      "name": "load_tools",
+      "description": "按模块加载业务工具定义",
+      "mutating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "modules": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "knowledge",
+                "exercise",
+                "grading",
+                "mistakes",
+                "diagnosis",
+                "planning",
+                "progress"
+              ]
+            }
+          }
+        },
+        "required": [
+          "modules"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "loaded_modules": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "available_tool_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "loaded_modules",
+          "available_tool_names"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "当前认证范围内，参数合法。",
+      "completion_criteria": "查询/计算完成，返回真实结果；无结果返回空列表。",
+      "events": [],
+      "notes": "本Run内累积，下一轮实际tools参数包含定义；不绕过权限。"
+    },
+    {
+      "module": "harness",
+      "name": "read_tool_result",
+      "description": "授权读取历史工具结果快照",
+      "mutating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "result_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65536
+          }
+        },
+        "required": [
+          "result_id"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "result_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "content": {},
+          "truncated": {
+            "type": "boolean"
+          },
+          "next_offset": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "result_id",
+          "content",
+          "truncated",
+          "next_offset"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": "当前认证范围内，参数合法。",
+      "completion_criteria": "查询/计算完成，返回真实结果；无结果返回空列表。",
+      "events": [],
+      "notes": "按UTF-8安全分页/字段分页，不能跨学生/任务泄露。"
+    }
+  ]
+}

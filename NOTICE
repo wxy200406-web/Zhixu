@@ -1,0 +1,9 @@
+Zhixu
+Copyright 2026 Zhixu contributors
+
+This distribution includes third-party software under its own licenses.
+The Windows package includes CPython (python/LICENSE.txt) and dependencies
+listed in requirements.lock. See python/Lib/site-packages for their notices.
+Jieba 0.42.1 is distributed under the MIT License (licenses/jieba.txt).
+React, React DOM, Scheduler and Temml licenses are in licenses/.
+Temml's script font is derived from KaTeX (licenses/KaTeX-fonts.txt).

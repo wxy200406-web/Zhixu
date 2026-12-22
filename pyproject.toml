@@ -1,0 +1,29 @@
+[project]
+name = "education-agent"
+version = "0.3.0b1"
+description = "高中数学个人学习 Agent"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1", "pydantic>=2.10,<3", "uvicorn>=0.30,<1", "sqlalchemy>=2.0,<2.2",
+  "alembic>=1.13,<2", "psycopg[binary]>=3.2,<4", "pgvector>=0.3,<1",
+  "referencing>=0.35,<1", "tzdata>=2024.1",
+  "httpx>=0.28,<1", "jsonschema>=4.22,<5", "jieba>=0.42,<1", "numpy>=2,<3",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "packaging>=23"]
+local-embedding = ["sentence-transformers>=3,<6"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["education*"]
+
+[tool.setuptools.package-data]
+education = ["resources/data/*.json", "resources/schemas/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

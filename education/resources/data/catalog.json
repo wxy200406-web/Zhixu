@@ -1,0 +1,430 @@
+{
+  "knowledge_points": [
+    {
+      "knowledge_id": "K01",
+      "name": "函数定义域",
+      "prerequisite_ids": [],
+      "definition": "使函数表达式有意义的自变量取值集合；分母非零，偶次根号内非负。"
+    },
+    {
+      "knowledge_id": "K02",
+      "name": "函数值与解析式",
+      "prerequisite_ids": [
+        "K01"
+      ],
+      "definition": "将给定自变量代入解析式求函数值。"
+    },
+    {
+      "knowledge_id": "K03",
+      "name": "不等式求解",
+      "prerequisite_ids": [],
+      "definition": "解不等式时注意乘除负数改变不等号方向。"
+    },
+    {
+      "knowledge_id": "K04",
+      "name": "函数单调性",
+      "prerequisite_ids": [
+        "K01",
+        "K03"
+      ],
+      "definition": "在指定区间内比较任意两点函数值；不能跨不连续区间直接断言单调。"
+    },
+    {
+      "knowledge_id": "K05",
+      "name": "函数奇偶性",
+      "prerequisite_ids": [
+        "K01"
+      ],
+      "definition": "定义域关于原点对称；偶函数 f(-x)=f(x)，奇函数 f(-x)=-f(x)。"
+    },
+    {
+      "knowledge_id": "K06",
+      "name": "二次函数最值",
+      "prerequisite_ids": [
+        "K03",
+        "K04"
+      ],
+      "definition": "配方或利用顶点及区间端点求最值。"
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "Q01",
+      "question": "求 f(x)=1/(x-2) 的定义域。",
+      "answer": "R\\{2}",
+      "solution": "分母 x-2≠0，故 x≠2。",
+      "knowledge_ids": [
+        "K01"
+      ],
+      "difficulty": "easy",
+      "question_type": "calculation",
+      "source_type": "human",
+      "source": "synthetic_fixture",
+      "verification_status": "approved",
+      "target_error_patterns": [
+        "忽略分母非零"
+      ],
+      "tested_skills": [
+        "函数定义域"
+      ],
+      "index_status": "ready"
+    },
+    {
+      "exercise_id": "Q02",
+      "question": "求 f(x)=√(x+3) 的定义域。",
+      "answer": "[-3,+∞)",
+      "solution": "x+3≥0，得 x≥-3。",
+      "knowledge_ids": [
+        "K01"
+      ],
+      "difficulty": "easy",
+      "question_type": "calculation",
+      "source_type": "human",
+      "source": "synthetic_fixture",
+      "verification_status": "approved",
+      "target_error_patterns": [
+        "遗漏根号非负"
+      ],
+      "tested_skills": [
+        "函数定义域"
+      ],
+      "index_status": "ready"
+    },
+    {
+      "exercise_id": "Q03",
+      "question": "求 f(x)=1/√(x-1) 的定义域。",
+      "answer": "(1,+∞)",
+      "solution": "根号非负且分母非零，故 x-1>0。",
+      "knowledge_ids": [
+        "K01"
+      ],
+      "difficulty": "medium",
+      "question_type": "calculation",
+      "source_type": "human",
+      "source": "synthetic_fixture",
+      "verification_status": "approved",
+      "target_error_patterns": [
+        "忽略分母非零"
+      ],
+      "tested_skills": [
+        "函数定义域"
+      ],
+      "index_status": "ready"
+    },
+    {
+      "exercise_id": "Q04",
+      "question": "求 f(x)=√(4-x)/(x-1) 的定义域。",
+      "answer": "(-∞,1)∪(1,4]",
+      "solution": "4-x≥0 且 x≠1。",
+      "knowledge_ids": [
+        "K01"
+      ],
+      "difficulty": "medium",
+      "question_type": "calculation",
+      "source_type": "human",
+      "source": "synthetic_fixture",
+      "verification_status": "approved",
+      "target_error_patterns": [
+        "忽略分母非零"
+      ],
+      "tested_skills": [
+        "函数定义域"
+      ],
+      "index_status": "ready"
+    },
+    {
+      "exercise_id": "Q05",
+      "question": "求 f(x)=1/(x+5) 的定义域。",
+      "answer": "R\\{-5}",
+      "solution": "x+5≠0，故 x≠-5。",
+      "knowledge_ids": [
+        "K01"
+      ],
+      "difficulty": "easy",
+      "question_type": "calculation",
+      "source_type": "human",
+      "source": "synthetic_fixture",
+      "verification_status": "approved",
+      "target_error_patterns": [
+        "忽略分母非零"
+      ],
+      "tested_skills": [
+        "函数定义域"
+      ],
+      "index_status": "ready"
+    },
+    {
+      "exercise_id": "Q06",
+      "question": "设 f(x)=2x+1，求 f(3)。",
+      "answer": "7",
+      "solution": "代入得 2×3+1=7。",
+      "knowledge_ids": [
+        "K02"
+      ],
+      "difficulty": "easy",
+      "question_type": "calculation",
+      "source_type": "human",
+      "source": "synthetic_fixture",
+      "verification_status": "approved",
+      "target_error_patterns": [
+        "代入错误"
+      ],
+      "tested_skills": [
+        "函数值与解析式"
+      ],
+      "index_status": "ready"
+    },
+    {
+      "exercise_id": "Q07",
+      "question": "解不等式 -2x>6。",
+      "answer": "x<-3",
+      "solution": "两边除以 -2，不等号反向。",
+      "knowledge_ids": [
+        "K03"
+      ],
+      "difficulty": "easy",
+      "question_type": "calculation",
+      "source_type": "human",
+      "source": "synthetic_fixture",
+      "verification_status": "approved",
+      "target_error_patterns": [
+        "负数乘除未反向"
+      ],
+      "tested_skills": [
+        "不等式求解"
+      ],
+      "index_status": "ready"
+    },
+    {
+      "exercise_id": "Q08",
+      "question": "解不等式 x-2≤0。",
+      "answer": "x≤2",
+      "solution": "两边加2得 x≤2。",
+      "knowledge_ids": [
+        "K03"
+      ],
+      "difficulty": "easy",
+      "question_type": "calculation",
+      "source_type": "human",
+      "source": "synthetic_fixture",
+      "verification_status": "approved",
+      "target_error_patterns": [
+        "端点错误"
+      ],
+      "tested_skills": [
+        "不等式求解"
+      ],
+      "index_status": "ready"
+    },
+    {
+      "exercise_id": "Q09",
+      "question": "判断 f(x)=2x+3 在 R 上的单调性。",
+      "answer": "严格递增",
+      "solution": "x1<x2 时 f(x2)-f(x1)=2(x2-x1)>0。",
+      "knowledge_ids": [
+        "K04"
+      ],
+      "difficulty": "easy",
+      "question_type": "judgment",
+      "source_type": "human",
+      "source": "synthetic_fixture",
+      "verification_status": "approved",
+      "target_error_patterns": [
+        "单调方向错误"
+      ],
+      "tested_skills": [
+        "函数单调性"
+      ],
+      "index_status": "ready"
+    },
+    {
+      "exercise_id": "Q10",
+      "question": "判断 f(x)=x² 在 (-∞,0] 上的单调性。",
+      "answer": "严格递减",
+      "solution": "x1<x2≤0，(x2-x1)(x2+x1)<0。",
+      "knowledge_ids": [
+        "K04"
+      ],
+      "difficulty": "medium",
+      "question_type": "judgment",
+      "source_type": "human",
+      "source": "synthetic_fixture",
+      "verification_status": "approved",
+      "target_error_patterns": [
+        "忽略区间"
+      ],
+      "tested_skills": [
+        "函数单调性"
+      ],
+      "index_status": "ready"
+    },
+    {
+      "exercise_id": "Q11",
+      "question": "判断 f(x)=x²+1 在 R 上的奇偶性。",
+      "answer": "偶函数",
+      "solution": "定义域对称，f(-x)=f(x)。",
+      "knowledge_ids": [
+        "K05"
+      ],
+      "difficulty": "easy",
+      "question_type": "judgment",
+      "source_type": "human",
+      "source": "synthetic_fixture",
+      "verification_status": "approved",
+      "target_error_patterns": [
+        "遗漏奇偶性定义"
+      ],
+      "tested_skills": [
+        "函数奇偶性"
+      ],
+      "index_status": "ready"
+    },
+    {
+      "exercise_id": "Q12",
+      "question": "判断 f(x)=x²，x∈[0,2] 的奇偶性。",
+      "answer": "非奇非偶",
+      "solution": "定义域不关于原点对称。",
+      "knowledge_ids": [
+        "K05"
+      ],
+      "difficulty": "medium",
+      "question_type": "judgment",
+      "source_type": "human",
+      "source": "synthetic_fixture",
+      "verification_status": "approved",
+      "target_error_patterns": [
+        "遗漏定义域对称性"
+      ],
+      "tested_skills": [
+        "函数奇偶性"
+      ],
+      "index_status": "ready"
+    },
+    {
+      "exercise_id": "Q13",
+      "question": "求 f(x)=(x-2)²+1 在 [0,3] 上的最小值。",
+      "answer": "1",
+      "solution": "顶点 x=2 在区间内，最小值为1。",
+      "knowledge_ids": [
+        "K06"
+      ],
+      "difficulty": "medium",
+      "question_type": "calculation",
+      "source_type": "human",
+      "source": "synthetic_fixture",
+      "verification_status": "approved",
+      "target_error_patterns": [
+        "忽略顶点位置"
+      ],
+      "tested_skills": [
+        "二次函数最值"
+      ],
+      "index_status": "ready"
+    },
+    {
+      "exercise_id": "Q14",
+      "question": "求 f(x)=1/(x²-4) 的定义域。",
+      "answer": "R\\{-2,2}",
+      "solution": "x²-4≠0，排除 x=±2。",
+      "knowledge_ids": [
+        "K01"
+      ],
+      "difficulty": "medium",
+      "question_type": "calculation",
+      "source_type": "human",
+      "source": "synthetic_fixture",
+      "verification_status": "approved",
+      "target_error_patterns": [
+        "遗漏分母零点"
+      ],
+      "tested_skills": [
+        "函数定义域"
+      ],
+      "index_status": "ready"
+    },
+    {
+      "exercise_id": "Q15",
+      "question": "判断 f(x)=-3x+2 在 R 上的单调性。",
+      "answer": "严格递减",
+      "solution": "斜率为 -3，故严格递减。",
+      "knowledge_ids": [
+        "K04"
+      ],
+      "difficulty": "easy",
+      "question_type": "judgment",
+      "source_type": "human",
+      "source": "synthetic_fixture",
+      "verification_status": "approved",
+      "target_error_patterns": [
+        "单调方向错误"
+      ],
+      "tested_skills": [
+        "函数单调性"
+      ],
+      "index_status": "ready"
+    },
+    {
+      "exercise_id": "Q16",
+      "question": "判断 f(x)=x³ 在 R 上的奇偶性。",
+      "answer": "奇函数",
+      "solution": "定义域对称，f(-x)=-f(x)。",
+      "knowledge_ids": [
+        "K05"
+      ],
+      "difficulty": "easy",
+      "question_type": "judgment",
+      "source_type": "human",
+      "source": "synthetic_fixture",
+      "verification_status": "approved",
+      "target_error_patterns": [
+        "遗漏奇偶性定义"
+      ],
+      "tested_skills": [
+        "函数奇偶性"
+      ],
+      "index_status": "ready"
+    },
+    {
+      "exercise_id": "Q17",
+      "question": "求 f(x)=√(x-2) 的定义域。",
+      "answer": "[2,+∞)",
+      "solution": "x-2≥0。",
+      "knowledge_ids": [
+        "K01"
+      ],
+      "difficulty": "easy",
+      "question_type": "calculation",
+      "source_type": "human",
+      "source": "synthetic_fixture",
+      "verification_status": "approved",
+      "target_error_patterns": [
+        "遗漏根号非负"
+      ],
+      "tested_skills": [
+        "函数定义域"
+      ],
+      "index_status": "ready"
+    },
+    {
+      "exercise_id": "Q18",
+      "question": "求 f(x)=1/(2x+1) 的定义域。",
+      "answer": "R\\{-1/2}",
+      "solution": "2x+1≠0，故 x≠-1/2。",
+      "knowledge_ids": [
+        "K01"
+      ],
+      "difficulty": "easy",
+      "question_type": "calculation",
+      "source_type": "human",
+      "source": "synthetic_fixture",
+      "verification_status": "approved",
+      "target_error_patterns": [
+        "忽略分母非零"
+      ],
+      "tested_skills": [
+        "函数定义域"
+      ],
+      "index_status": "ready"
+    }
+  ]
+}

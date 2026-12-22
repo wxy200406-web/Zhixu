@@ -1,0 +1,13 @@
+.env*
+*.db*
+*.dpapi
+*.log
+*.zip
+*.egg-info/
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+artifacts/
+releases/
+!.env.example

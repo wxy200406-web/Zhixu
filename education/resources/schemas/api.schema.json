@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "api.schema.json",
+  "$defs": {
+    "ChatRequest": {
+      "type": "object",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "session_id",
+        "content",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "SubmitAnswerRequest": {
+      "type": "object",
+      "properties": {
+        "exercise_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "student_answer": {
+          "type": "string"
+        },
+        "assignment_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "exercise_id",
+        "student_answer",
+        "assignment_id",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "SubmitAnswerResponse": {
+      "type": "object",
+      "properties": {
+        "attempt": {
+          "$ref": "entities.schema.json#/$defs/Attempt"
+        },
+        "grading": {
+          "$ref": "entities.schema.json#/$defs/Grading"
+        },
+        "mistake_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "attempt",
+        "grading",
+        "mistake_id"
+      ],
+      "additionalProperties": false
+    },
+    "SSEEvent": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "run_started",
+            "text_delta",
+            "progress",
+            "exercise_delivered",
+            "final",
+            "error",
+            "run_finished"
+          ]
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "payload": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "event_id",
+        "run_id",
+        "type",
+        "timestamp",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "CancelRunRequest": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "run_id"
+      ],
+      "additionalProperties": false
+    },
+    "LearningProgressResponse": {
+      "$ref": "entities.schema.json#/$defs/Progress"
+    },
+    "ErrorResponse": {
+      "$ref": "entities.schema.json#/$defs/Error"
+    }
+  }
+}
