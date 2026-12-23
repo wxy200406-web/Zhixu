@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="590" viewBox="0 0 1120 590" role="img" aria-labelledby="title desc">
+  <title id="title">知序 Windows 便携版系统架构</title>
+  <desc id="desc">浏览器连接本机 FastAPI。答疑由 Runtime 调用模型并按需执行工具，直接交卷进入教育服务。SQLite 保存学习记录和任务，Worker 在后台处理。模型请求经兼容接口发送至所选服务。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#48746d"/></marker>
+    <style>
+      text{font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#163e38;text-anchor:middle}
+      .title{font-size:23px;font-weight:700}
+      .note{font-size:18px;fill:#42625e}
+      .link{stroke:#48746d;stroke-width:2;fill:none;marker-end:url(#arrow)}
+      .both{marker-start:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1120" height="590" rx="20" fill="#fff"/>
+  <rect x="18" y="18" width="818" height="554" rx="18" fill="#f1f8f6" stroke="#b9d9d0"/>
+  <rect x="865" y="18" width="237" height="554" rx="18" fill="#f6f7fc" stroke="#d6dcee"/>
+  <text class="title" x="427" y="60">Windows 本机 · 知序便携版</text>
+  <text class="title" x="983" y="60">所选模型服务</text>
+  <path class="link both" d="M252 143H319"/>
+  <path class="link both" d="M533 143H599"/>
+  <path class="link both" d="M815 143H881"/>
+  <path class="link" d="M427 197V262"/>
+  <path class="link" d="M707 197V262"/>
+  <path class="link both" d="M599 318H533"/>
+  <path class="link both" d="M427 373V438"/>
+  <path class="link both" d="M599 493H533"/>
+
+  <text class="note" x="477" y="236">直接作答</text>
+  <text class="note" x="756" y="236">工具调用</text>
+  <text class="note" x="472" y="413">读写</text>
+
+  <g transform="translate(42 90)">
+    <rect width="210" height="106" rx="13" fill="#fff" stroke="#afcfc6" stroke-width="1.5"/>
+    <text class="title" x="105" y="44">浏览器 · React</text>
+    <text class="note" x="105" y="77">对话、照片与练习</text>
+  </g>
+  <g transform="translate(322 90)">
+    <rect width="210" height="106" rx="13" fill="#fff" stroke="#afcfc6" stroke-width="1.5"/>
+    <text class="title" x="105" y="44">FastAPI</text>
+    <text class="note" x="105" y="77">本机接口与事件流</text>
+  </g>
+  <g transform="translate(602 90)">
+    <rect width="210" height="106" rx="13" fill="#d5f3e9" stroke="#afcfc6" stroke-width="1.5"/>
+    <text class="title" x="105" y="44">Agent Runtime</text>
+    <text class="note" x="105" y="77">任务路由与预算</text>
+  </g>
+  <g transform="translate(884 90)">
+    <rect width="200" height="106" rx="13" fill="#e7edff" stroke="#b6c4e8" stroke-width="1.5"/>
+    <text class="title" x="100" y="44">模型 API</text>
+    <text class="note" x="100" y="77">OpenAI 兼容接口</text>
+  </g>
+  <g transform="translate(322 265)">
+    <rect width="210" height="106" rx="13" fill="#fff" stroke="#afcfc6" stroke-width="1.5"/>
+    <text class="title" x="105" y="44">教育服务</text>
+    <text class="note" x="105" y="77">练习、批改与计划</text>
+  </g>
+  <g transform="translate(602 265)">
+    <rect width="210" height="106" rx="13" fill="#fff" stroke="#afcfc6" stroke-width="1.5"/>
+    <text class="title" x="105" y="44">工具执行</text>
+    <text class="note" x="105" y="77">可见性与参数校验</text>
+  </g>
+  <g transform="translate(322 440)">
+    <rect width="210" height="106" rx="13" fill="#d5f3e9" stroke="#afcfc6" stroke-width="1.5"/>
+    <text class="title" x="105" y="44">SQLite</text>
+    <text class="note" x="105" y="77">学习记录与任务</text>
+  </g>
+  <g transform="translate(602 440)">
+    <rect width="210" height="106" rx="13" fill="#fff" stroke="#afcfc6" stroke-width="1.5"/>
+    <text class="title" x="105" y="44">Worker</text>
+    <text class="note" x="105" y="77">记忆提取与提醒</text>
+  </g>
+  <g transform="translate(42 265)">
+    <rect width="210" height="106" rx="13" fill="#fff" stroke="#afcfc6" stroke-width="1.5"/>
+    <text class="title" x="105" y="44">本地题库</text>
+    <text class="note" x="105" y="77">知识点与题目</text>
+  </g>
+  <g transform="translate(42 440)">
+    <rect width="210" height="106" rx="13" fill="#fff" stroke="#afcfc6" stroke-width="1.5"/>
+    <text class="title" x="105" y="44">Windows DPAPI</text>
+    <text class="note" x="105" y="77">本机密钥保护</text>
+  </g>
+  <path class="link" d="M252 318H319"/>
+  <text class="title" x="983" y="294">请求内容</text>
+  <text class="note" x="983" y="334">当前问题与必要上下文</text>
+  <text class="note" x="983" y="365">按需附带工具定义</text>
+  <text class="note" x="983" y="396">以及你发送的照片</text>
+  <path stroke="#c9d1e7" d="M903 434H1063"/>
+  <text class="note" x="983" y="480">使用自己的 API Key</text>
+  <text class="note" x="983" y="512">调用可能计费</text>
+</svg>

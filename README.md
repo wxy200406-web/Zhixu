@@ -2,9 +2,21 @@
 
 面向高中数学的本地学习助手。用自己的模型提问，把练习、批改、错题和学习计划留在自己的 Windows 电脑上。
 
-**[下载 Windows x64 便携版](https://github.com/wxy200406-web/Zhixu/releases/download/v0.3.0-beta.1/Zhixu-Windows-x64.zip)** · [版本记录与校验值](https://github.com/wxy200406-web/Zhixu/releases) · [使用与备份](WINDOWS.md) · [反馈问题](https://github.com/wxy200406-web/Zhixu/issues)
+[界面预览](#界面预览) · [系统架构](#系统架构) · [使用与备份](WINDOWS.md) · [版本记录](https://github.com/wxy200406-web/Zhixu/releases) · [反馈问题](https://github.com/wxy200406-web/Zhixu/issues)
 
-> 公开测试版 v0.3.0-beta.1 · Windows x64 · 无需安装 Python、Node.js 或 Docker。请下载上面的便携包，GitHub 自动生成的 Source code 仅供开发使用。
+> 源码已公开，Windows x64 便携版尚未发布。现在可以[从源码运行](#从源码运行)。以下安装步骤适用于取得便携包的测试用户。
+
+## 界面预览
+
+**数学答疑** · 为什么把 x 换成 x − 2，抛物线反而向右移动？拖动滑块，观察顶点的位置如何变化。
+
+![知序的数学答疑界面，展示顶点从原点移到 (2, 0) 的讲解、抛物线对比图和滑块](docs/images/chat.png)
+
+**我的练习** · 按知识点筛选题目，加入专项练习，再从清单中逐题作答。
+
+![知序的练习清单，显示三道待作答的函数题、题库搜索和知识点筛选](docs/images/practice.png)
+
+两张截图均来自 Windows 便携版的独立演示环境。答疑文字由本地模拟服务提供，练习使用内置示例题。
 
 ## 第一次使用
 
@@ -23,6 +35,15 @@
 | 长期记忆与主动提醒 | 两项默认关闭，可在「模型设置 → 学习设置」分别开启 |
 
 当前仅内置 **6 个知识点、18 道合成示例题**，覆盖范围有限。模型可能出错，请核对关键步骤。图片需要兼容 OpenAI Chat Completions 图片输入的模型，连接测试只检查文字回复。
+
+## 系统架构
+
+![知序 Windows 架构图，区分本机界面、后端、工具、后台任务、数据存储和模型服务](docs/images/architecture.svg)
+
+Windows 便携版由 [desktop.py](desktop.py) 在同一进程启动 FastAPI 和 Worker。图中展示两条主要路径。
+
+- **提问**经过 [Runtime](education/core/runtime.py) 路由。每轮只向模型提供相关工具的定义，后端检查权限和参数后执行。在线模型会收到问题、必要上下文和你提交的照片。
+- **直接交卷**由[教育服务](education/business/services.py)处理。学习记录和后台任务保存在本地 SQLite，Worker 领取任务。启用长期记忆后，后台提取也可能调用所选模型。
 
 ## 数据与费用
 
